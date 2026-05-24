@@ -1,0 +1,96 @@
+# =============================================================================
+# OS / editor
+# =============================================================================
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+*.code-workspace
+
+# =============================================================================
+# Python (backend + helper scripts at repo root)
+# =============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+.eggs/
+build/
+dist/
+.Python
+pip-wheel-metadata/
+
+# Virtual envs
+.venv/
+venv/
+env/
+ENV/
+
+# Test / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.mypy_cache/
+.ruff_cache/
+.pyre/
+.pytype/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# =============================================================================
+# Node / frontend
+# =============================================================================
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/.cache/
+frontend/coverage/
+frontend/.eslintcache
+frontend/*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# =============================================================================
+# Docker / runtime data
+# =============================================================================
+# Local Postgres volume is named (not bind-mounted) — no path to ignore — but
+# any ad-hoc dumps belong in /data which we treat as cache (see below).
+*.pid
+*.sock
+
+# =============================================================================
+# Project-specific data caches
+# =============================================================================
+# Binance aggTrades downloads + derived candle parquet files. Large, can be
+# re-downloaded on demand from the UI.
+data/
+backend/data/
+
+# Backtest / optimizer artefacts.
+*.parquet
+*.feather
+smc_trades_chart.html
+ETHUSDT_*_data.json
+
+# Logs
+*.log
+logs/
+
+# =============================================================================
+# Secrets / local config
+# =============================================================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key

@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+sqlalchemy
+psycopg2-binary
+ccxt
+pandas
+pandas-ta
+numpy
+pydantic
+python-dotenv
+httpx
+pyarrow
+websockets

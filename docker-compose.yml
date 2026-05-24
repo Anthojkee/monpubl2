@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: algouser
+      POSTGRES_PASSWORD: algopassword
+      POSTGRES_DB: algodb
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  backend:
+    build: ./backend
+    # No --reload: in reload mode uvicorn runs the app in a child process and
+    # does NOT respawn it on crash, only on file changes. If the heavy quiet
+    # backtest OOM-kills that child, the container stays "Up" but unresponsive.
+    # Without --reload, uvicorn IS the worker — on crash the container exits
+    # and docker auto-restarts it (see restart policy below).
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+    init: true
+    restart: unless-stopped
+    volumes:
+      - ./backend:/app
+      - ./data:/app/data
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    environment:
+      - DATABASE_URL=postgresql://algouser:algopassword@db:5432/algodb
+
+  frontend:
+    build: ./frontend
+    command: yarn dev --host 0.0.0.0
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:8000
+
+volumes:
+  postgres_data:
